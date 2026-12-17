@@ -1480,8 +1480,10 @@ const VoiceEngine = {
       .replace(/おおこ/g, 'おうこ')
       .replace(/ちょう/g, 'ちょう')
       .replace(/ゆう/g, 'ゆう')
-      .replace(/わ$/g, 'は')       // particle は at end of ku gives natural falling contour
-      .replace(/わ(?=、|$)/g, 'は')
+      // Particle は (written わ in the reading data) at the end of a ku:
+      // spelling it は gives TTS the natural falling contour. But never
+      // touch a genuine わ sound such as 川 (がわ in みなのがわ etc.).
+      .replace(/(^|[^が])わ$/, '$1は') // (no lookbehind: older Safari)
       .trim();
   },
   stop() {
@@ -1662,7 +1664,19 @@ const VoiceEngine = {
       // Text only while the poem is being read; the reading continues.
       if (opts.onEnd) opts.onEnd();
     } else if (STATE.settings.commentOn && STATE.settings.voiceOn) {
-      this.speak(line, { comment: true, onEnd: opts.onEnd });
+      // Display keeps kanji; speech uses kana for words TTS may misread.
+      const spoken = line
+        .replace(/電光石火/g, 'でんこうせっか')
+        .replace(/決まり字/g, 'きまりじ')
+        .replace(/太刀筋/g, 'たちすじ')
+        .replace(/三連取/g, 'さんれんしゅ')
+        .replace(/五連取/g, 'ごれんしゅ')
+        .replace(/十連取/g, 'じゅうれんしゅ')
+        .replace(/送り札/g, 'おくりふだ')
+        .replace(/雪辱/g, 'せつじょく')
+        .replace(/難波津/g, 'なにわづ')
+        .replace(/春べ/g, 'はるべ');
+      this.speak(spoken, { comment: true, onEnd: opts.onEnd });
     } else if (opts.onEnd) {
       opts.onEnd();
     }
