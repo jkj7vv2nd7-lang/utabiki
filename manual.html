@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>歌響（UTABIKI）操作マニュアル</title>
+<meta name="description" content="歌響（UTABIKI）の操作マニュアル。決まり字スナイプ、音感リズム暗記、AI名人戦、決まり字ラボの遊び方。">
+<meta property="og:title" content="歌響（UTABIKI）操作マニュアル">
+<meta property="og:description" content="小倉百人一首 全100首の決まり字を覚えるWebアプリ「歌響」のマニュアル。">
+<meta property="og:image" content="og.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  body{margin:0;background:#0c1018;color:#f3efe6;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',Meiryo,sans-serif;line-height:1.85;}
+  header{background:linear-gradient(180deg,#141a26,#0c1018);border-bottom:1px solid rgba(212,175,55,.35);padding:18px 20px;}
+  header .wrap,main{max-width:820px;margin:0 auto;}
+  header a{color:#f3d778;font-weight:700;text-decoration:none;}
+  main{padding:10px 20px 70px;}
+  h1{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:1.7rem;line-height:1.4;}
+  h2{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;color:#f3d778;border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:6px;margin-top:2.2em;font-size:1.3rem;}
+  h3{color:#52c7b8;margin-top:1.8em;font-size:1.08rem;}
+  code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:5px;font-size:.92em;}
+  li.sub{margin-left:1.4em;list-style:circle;}
+  hr{border:none;border-top:1px solid rgba(255,255,255,.14);margin:2em 0;}
+  .back{display:inline-block;margin-top:2.5em;padding:12px 22px;border-radius:12px;background:#e63946;color:#fff;font-weight:700;text-decoration:none;}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">← 歌響（UTABIKI）にもどる</a></div></header>
+<main>
+<h1>歌響（UTABIKI）操作マニュアル</h1>
+<p>小倉百人一首 全100首の決まり字を、読み上げを聞いて札を払う練習で覚えるためのWebアプリです。</p>
+<p>公開ページを開くにはインターネット接続が必要です。表示に必要なCSSはアプリ内に埋め込まれています。Webフォント（Google Fonts）が読み込めない環境では、端末のフォントで表示されます。</p>
+<p>読み上げはお使いの端末・ブラウザの日本語音声（Web Speech API）を使います。声の種類や聞こえ方は環境によって異なります。iPhone実機での読み上げの聞こえ方は未確認です。</p>
+<hr>
+<h2>1. はじめに（起動と音声の準備）</h2>
+<ol>
+<li>公開ページをブラウザ（Chrome / Safari / Edge など）で開きます。</li>
+<li>ブラウザの仕様上、<strong>最初のクリックまたはタップ</strong>で効果音が有効になります。ホーム画面の「序歌と実況を試聴」を押して音が出るか確認してください。</li>
+<li>画面右上の<strong>歯車ボタン（設定）</strong>から、声や読み方を調整できます。</li>
+<li>読み上げを止めたいときは、画面右下の<strong>「読み上げ停止」ボタン</strong>を押してください（どのモードでも使えます）。</li>
+</ol>
+<h3>設定画面のワンタップ・プリセット</h3>
+<ul>
+<li><strong>初心者おすすめ</strong>：学習ゆっくり・実況ボイスON・効果音ON・序歌ON</li>
+<li><strong>競技ガチ勢</strong>：大会スピード・実況ボイスOFF・効果音ON・序歌ON</li>
+</ul>
+<p>初期状態は、競技かるた標準・実況ON・効果音ON・序歌OFFです。</p>
+<h3>音声について</h3>
+<ul>
+<li><strong>日本語ボイス選択</strong>：端末によって選べる声が異なります（例：<code>Google 日本語</code>、<code>Kyoko</code>、<code>Nanami</code> など）。「声をテスト再生」で試聴して、聞きやすい声を選んでください。</li>
+<li><strong>読み方のスタイル</strong>：</li>
+<li class='sub'><code>競技かるた標準</code>：句ごとの間合いを意識した標準の読み方</li>
+<li class='sub'><code>学習ゆっくり</code>：聞き取り重視のゆっくりした読み方</li>
+<li class='sub'><code>大会スピード</code>：速めの読み方</li>
+<li>実況ボイスは、歌の読み上げ中は声では流れず、画面の文字だけが変わります（読み上げを途中で止めないためです）。正解した後など、読み上げが終わった場面では声で流れます。</li>
+</ul>
+<hr>
+<h2>2. 画面構成</h2>
+<ul>
+<li><strong>ホーム</strong>：現在の段位（無級〜名人・クイーン）、100首の習得状況、平均反応速度、今日の三首、5軸レーダーチャート、勲章コレクションを表示します。</li>
+<li><strong>決まり字スナイプ</strong>：上の句の読み上げの途中で、決まり字が確定した頃合いに取り札を払う反射訓練です。</li>
+<li><strong>音感リズム暗記</strong>：決まり字と上の句を見聞きし、光の玉が中央に重なるタイミングで正しい下の句の札を選びます。</li>
+<li><strong>AI名人戦</strong>：自陣・敵陣に分かれた模擬対局です（各陣3枚・6枚・10枚から選べます）。公式の競技かるたの対戦そのものではなく、空札はありません。読み札は必ず場にある札です。</li>
+<li><strong>決まり字ラボ</strong>：全100首の一覧・検索・聞き流しプレイヤーです。</li>
+</ul>
+<h3>今日の三首</h3>
+<p>毎日、日付に応じた3首が表示されます（3首は重複しません）。その3首すべてが「習得済み」になると、ボーナスとして <strong>+50 XP が1日1回</strong>付与されます。</p>
+<hr>
+<h2>3. 各モードの遊び方</h2>
+<h3>① 決まり字スナイプ</h3>
+<ul>
+<li><strong>出題範囲</strong>：全100首／決まり字の字数別／友札トラップ／★お気に入り重点／苦手重点／五色（青・桃・黄・緑・橙）から選べます。お気に入りが0件のときは全100首から出題されます。</li>
+<li><strong>札アシスト表示</strong>：</li>
+<li class='sub'><code>フル</code>：決まり字＋歌番号を表示</li>
+<li class='sub'><code>控えめ</code>：決まり字のみ表示</li>
+<li class='sub'><code>暗記タイム</code>：開始4秒間だけ決まり字が表示され、その後消灯します。消灯後は上の句の文字表示も消えます</li>
+<li class='sub'><code>ガチ競技</code>：取り札のみ。上の句の文字も決まり字のヒントも表示されません。耳だけで判断してください</li>
+<li><strong>動的決まり字（場変化）</strong>：場に残っている札に応じて、決まり字が短くなる様子をバッジで示します（赤バッジに <code>↓</code>）。ガチ競技ではバッジ自体が表示されません。</li>
+<li>決まり字が確定した頃合いに鈴の音が鳴ります。これは読み上げの速さから推定したタイミングで、実際の発声と前後することがあります。</li>
+<li>間違った札を払うとコンボが切れ、スコアが減ります。同じ歌で何度間違えても、記録への「間違い」は1回だけ数えます。</li>
+<li>「もう一度詠む」ボタン（PCでは <code>R</code> キー）で現在の歌を読み直せます。</li>
+</ul>
+<h3>② 音感リズム暗記</h3>
+<ul>
+<li>上の句の読み上げと決まり字の表示を見聞きしながら、左右から中央の「今だ」枠へ光の玉が近づくタイミングに合わせて、正しい下の句札を選びます。近づく間、拍の音が鳴ります。</li>
+<li><strong>間違った札を選ぶと、その問題はそこで終わります</strong>（正解の札が光ります）。正解するまで選び直すことはできません。</li>
+<li>判定は <code>PERFECT!!</code> / <code>GREAT!</code> / <code>GOOD</code> / 時間切れの <code>MISS</code> です。5連続正解から獲得スコアが2倍（FEVER）になります。</li>
+<li>PCではキーボードの <code>1</code>〜<code>4</code> キーでも選べます。</li>
+</ul>
+<h3>③ AI名人戦（模擬対局）</h3>
+<ul>
+<li><strong>AIの強さ</strong>：見習い／五段／名人・クイーンの3段階です。</li>
+<li>AIが札を払う約0.5秒前に、狙っている札が赤く脈動します。その前に取り返してください。</li>
+<li><strong>送り札</strong>：</li>
+<li class='sub'>敵陣の札を取った場合：自陣から相手陣地へ1枚送れます。</li>
+<li class='sub'>お手つきした場合：相手から自陣へ1枚送られます。<strong>ペナルティは1首につき1回まで</strong>で、同じ歌で何度間違えても送られるのは1枚だけです（相手陣地が1枚のときは送られません）。</li>
+<li class='sub'>自陣の札には決まり字バッジが付き、敵陣の札には付きません。</li>
+<li class='sub'>先に自分の陣地が0枚になった側の勝ちです。</li>
+<li>「再読」ボタン（PCでは <code>R</code> キー）で現在の歌を読み直せます。</li>
+</ul>
+<h3>④ 決まり字ラボ（全100首）</h3>
+<ul>
+<li><strong>10×10 習熟度ヒートマップ</strong>：未挑戦／要復習／学習中／習得済を色で示します。タイルを押すと詳細が開きます。</li>
+<li><strong>決まり字の字数別・五色別・状態別の絞り込み</strong>と、歌・決まり字・作者での検索ができます。</li>
+<li><strong>頭文字ボード</strong>：札の最初の音ごとに絞り込めます。</li>
+<li><strong>連続詠み上げラジオ</strong>：絞り込み中のリストを順に読み上げます。「上の句＋下の句」「上の句のみ」を切り替えられます。止めるときは「停止」ボタンか、画面右下の「読み上げ停止」を押してください。</li>
+<li><strong>歌詳細</strong>：</li>
+<li class='sub'><strong>逆引き暗記（上の句を隠す）</strong>：上の句・読み・決まり字バッジ・友札一覧が隠れ、取り札だけが残ります。</li>
+<li class='sub'><strong>決まり字だけ聞く／上の句を詠む／通しで詠む</strong>の試聴ボタンがあります。</li>
+<li class='sub'><strong>近い歌と聞き比べる</strong>：同じ頭文字の友札のうち一番紛らわしい歌と続けて詠みます。</li>
+<li class='sub'><strong>★お気に入り登録</strong>／<strong>習得済み</strong>の切り替えができます。</li>
+</ul>
+<hr>
+<h2>4. キーボードショートカット（PC）</h2>
+<ul>
+<li><code>R</code> キー：決まり字スナイプ／AI名人戦で現在の歌をもう一度詠む</li>
+<li><code>1</code>〜<code>4</code> キー：音感リズム暗記で下の句の札を選択</li>
+<li><code>Esc</code> キー：開いている歌詳細・設定を閉じ、読み上げを止める</li>
+</ul>
+<hr>
+<h2>5. データの保存とバックアップ</h2>
+<ul>
+<li>段位・XP・習熟度・お気に入り・音声設定は、ブラウザの <code>localStorage</code> に自動保存されます。サーバーには送信されません。</li>
+<li>別ブラウザや別端末へ移す場合は、設定画面の <strong>「記録をJSON保存」</strong> で <code>utabiki-backup.json</code> を保存し、移行先で <strong>「記録を読込」</strong> を実行してください。</li>
+<li>読み込むファイルの内容は検証され、数値でない値などは安全な既定値に置き換えられます。記録が入っていないファイル（空のJSONなど）を読み込もうとすると、現在の記録を初期化してよいか確認が表示されます。</li>
+<li><strong>「記録リセット」</strong> は段位と習熟度を初期化します（音声設定は残ります）。</li>
+</ul>
+<hr>
+<h2>6. よくある質問</h2>
+<p><strong>Q. 音が出ません。</strong></p>
+<p>A. 画面を一度タップしてからお試しください。右上のスピーカーアイコンと、設定画面の「読み手音声」「和楽器効果音」がONになっているかも確認してください。</p>
+<p><strong>Q. 読み上げが機械的に聞こえます／声が変です。</strong></p>
+<p>A. 読み上げは端末・ブラウザの日本語音声を使っているため、環境によって声が異なります。設定画面の「日本語ボイス選択」で別の声に切り替えるか、「読み方のスタイル」を変えてみてください。</p>
+<p><strong>Q. インターネットは必要ですか？</strong></p>
+<p>A. 公開ページを開くにはインターネット接続が必要です。表示用のCSSはアプリ内に埋め込まれているため、外部のCSS配信が止まっても画面は崩れません。Webフォントが読み込めない場合は端末のフォントで表示されます。</p>
+<p><strong>Q. 記録はどこに保存されますか？</strong></p>
+<p>A. お使いのブラウザの中だけです。ブラウザのサイトデータを削除すると記録も消えるため、大切な記録はJSONで保存しておいてください。</p>
+<a class="back" href="index.html">歌響で遊ぶ</a>
+</main>
+</body>
+</html>
